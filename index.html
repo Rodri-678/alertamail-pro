@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>AlertaMail Pro | Protección de correo</title>
+  <style>
+    :root {
+      --blue: #2867b2;
+      --blue2: #eaf2fc;
+      --ink: #203047;
+      --muted: #65758b;
+      --line: #dce4ee;
+      --bg: #f4f7fb;
+      --white: #fff;
+      --green: #17845b;
+      --yellow: #b7791f;
+      --red: #c43e4d;
+      --shadow: 0 10px 30px rgba(32, 48, 71, .07)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: auto;
+      padding: 0 20px
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 5
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 750;
+      font-size: 19px
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--blue2);
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      font-size: 22px
+    }
+
+    .navright {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .status {
+      font-size: 12px;
+      color: var(--muted);
+      background: #f3f6fa;
+      border-radius: 20px;
+      padding: 6px 10px
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 11px;
+      padding: 11px 16px;
+      font-weight: 650;
+      background: var(--blue);
+      color: #fff
+    }
+
+    .btn:hover {
+      filter: brightness(.96)
+    }
+
+    .btn.secondary {
+      background: #edf3fb;
+      color: var(--blue);
+      border: 1px solid #d7e4f5
+    }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--blue);
+      border: 1px solid var(--line)
+    }
+
+    .btn:disabled {
+      opacity: .5;
+      cursor: not-allowed
+    }
+
+    main {
+      padding: 34px 0 55px
+    }
+
+    .intro {
+      margin-bottom: 24px
+    }
+
+    .intro h1 {
+      font-size: clamp(27px, 4vw, 38px);
+      line-height: 1.15;
+      margin: 0 0 8px
+    }
+
+    .intro p {
+      color: var(--muted);
+      margin: 0;
+      max-width: 700px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(270px, .85fr);
+      gap: 20px;
+      align-items: start
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow)
+    }
+
+    .card h2 {
+      font-size: 20px;
+      margin: 0 0 5px
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 18px
+    }
+
+    label {
+      display: block;
+      font-weight: 650;
+      font-size: 14px;
+      margin: 14px 0 6px
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid #cfd9e5;
+      border-radius: 10px;
+      padding: 12px 13px;
+      background: #fff;
+      color: var(--ink);
+      outline: none
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px #2867b21a
+    }
+
+    textarea {
+      min-height: 190px;
+      resize: vertical
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px
+    }
+
+    .sidebox {
+      background: #f7faff;
+      border: 1px solid #e0eaf7;
+      border-radius: 14px;
+      padding: 15px;
+      margin-top: 14px
+    }
+
+    .sidebox h3 {
+      font-size: 15px;
+      margin: 0 0 7px
+    }
+
+    .sidebox p,
+    .sidebox li {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .sidebox ul {
+      padding-left: 19px;
+      margin: 6px 0
+    }
+
+    .result {
+      display: none;
+      margin-top: 20px
+    }
+
+    .result.show {
+      display: block
+    }
+
+    .resulttop {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap
+    }
+
+    .risk {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -1px
+    }
+
+    .risklabel {
+      font-weight: 700
+    }
+
+    .meter {
+      height: 11px;
+      border-radius: 20px;
+      background: #edf1f5;
+      overflow: hidden;
+      margin: 12px 0 18px
+    }
+
+    .meter span {
+      display: block;
+      height: 100%;
+      width: 0;
+      transition: width .3s;
+      border-radius: 20px
+    }
+
+    .signals {
+      display: grid;
+      gap: 9px
+    }
+
+    .signal {
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      font-size: 14px
+    }
+
+    .signal strong {
+      display: block
+    }
+
+    .signal small {
+      color: var(--muted)
+    }
+
+    .pill {
+      display: inline-block;
+      border-radius: 20px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700
+    }
+
+    .pill.low {
+      background: #e8f6ef;
+      color: var(--green)
+    }
+
+    .pill.med {
+      background: #fff4df;
+      color: var(--yellow)
+    }
+
+    .pill.high {
+      background: #fdebed;
+      color: var(--red)
+    }
+
+    .history {
+      margin-top: 20px
+    }
+
+    .historyhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px
+    }
+
+    .historylist {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px
+    }
+
+    .historyitem {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      font-size: 14px
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 14px;
+      padding: 12px 0
+    }
+
+    .notice {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin: 12px 0
+    }
+
+    .notice.info {
+      background: #edf4fd;
+      color: #315d91
+    }
+
+    .notice.warn {
+      background: #fff5e4;
+      color: #825716
+    }
+
+    .notice.error {
+      background: #fdebed;
+      color: #9b303b
+    }
+
+    footer {
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      padding: 20px 0 30px
+    }
+
+    .modalback {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #14223880;
+      z-index: 10;
+      align-items: center;
+      justify-content: center;
+      padding: 16px
+    }
+
+    .modalback.open {
+      display: flex
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      padding: 23px;
+      max-height: 90vh;
+      overflow: auto
+    }
+
+    .modalhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .modalhead h2 {
+      margin: 0
+    }
+
+    .x {
+      border: 0;
+      background: #f1f4f8;
+      border-radius: 9px;
+      width: 34px;
+      height: 34px;
+      font-size: 20px
+    }
+
+    .tabs {
+      display: flex;
+      gap: 7px;
+      margin: 17px 0
+    }
+
+    .tab {
+      flex: 1;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 9px;
+      padding: 9px;
+      font-size: 13px
+    }
+
+    .tab.active {
+      background: var(--blue2);
+      border-color: #b8d0ee;
+      color: var(--blue);
+      font-weight: 700
+    }
+
+    .authpane {
+      display: none
+    }
+
+    .authpane.active {
+      display: block
+    }
+
+    .authpane .btn {
+      width: 100%;
+      margin-top: 12px
+    }
+
+    .userline {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    @media(max-width:800px) {
+      .grid {
+        grid-template-columns: 1fr
+      }
+
+      .nav {
+        min-height: 64px
+      }
+
+      .card {
+        padding: 18px
+      }
+    }
+
+    @media(max-width:480px) {
+      .wrap {
+        padding: 0 13px
+      }
+
+      main {
+        padding-top: 24px
+      }
+
+      .status {
+        display: none
+      }
+
+      .brand {
+        font-size: 17px
+      }
+
+      .navright .btn {
+        padding: 9px 11px;
+        font-size: 13px
+      }
+
+      .card {
+        border-radius: 14px
+      }
+
+      .actions .btn {
+        flex: 1
+      }
+
+      .historyitem {
+        align-items: flex-start
+      }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="logo">🛡️</div><span>AlertaMail Pro</span>
+      </div>
+      <div class="navright"><span class="status" id="modeStatus">Modo de prueba local</span><button
+          class="btn secondary" id="authOpen">Iniciar sesión</button></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <h1>Cuida tu correo, evita engaños.</h1>
+      <p>Revisa mensajes sospechosos de forma sencilla. AlertaMail Pro busca señales comunes de phishing y te explica
+        qué debes revisar.</p>
+    </section>
+    <div class="grid">
+      <section>
+        <div class="card">
+          <h2>Analizar un correo</h2>
+          <p class="sub">Copia el mensaje sospechoso. No necesitas abrir sus enlaces.</p>
+          <label for="sender">Remitente (opcional)</label><input id="sender" type="text"
+            placeholder="ejemplo@empresa.com">
+          <label for="subject">Asunto (opcional)</label><input id="subject" type="text"
+            placeholder="Aviso importante sobre tu cuenta">
+          <label for="body">Contenido del correo</label><textarea id="body"
+            placeholder="Pega aquí el texto del correo electrónico..."></textarea>
+          <div class="actions"><button class="btn" id="analyze" type="button" onclick="analizarCorreo()">Analizar
+              mensaje</button><button class="btn ghost" id="clear">Limpiar</button></div>
+          <p class="hint">Consejo: elimina nombres, teléfonos, direcciones y otros datos personales antes de pegar el
+            mensaje.</p>
+          <div class="result" id="result" aria-live="polite">
+            <div class="resulttop">
+              <div>
+                <div class="risk" id="score">0%</div>
+                <div class="risklabel" id="riskLabel">Riesgo bajo</div>
+              </div><span class="pill low" id="riskPill">BAJO</span>
+            </div>
+            <div class="meter"><span id="meterFill"></span></div>
+            <h3 style="font-size:16px;margin:0 0 10px">¿Qué señales encontramos?</h3>
+            <div class="signals" id="signals"></div>
+            <div class="notice warn" id="advice"></div>
+            <p class="hint">Este porcentaje es una estimación basada en reglas; no es una garantía ni sustituye la
+              revisión de un especialista.</p>
+          </div>
+        </div>
+        <div class="card history">
+          <div class="historyhead">
+            <div>
+              <h2 style="margin:0">Historial de análisis</h2>
+              <p class="sub" style="margin:3px 0 0">Se guarda el resultado, el porcentaje y las señales detectadas.</p>
+            </div><button class="btn ghost" id="clearHistory">Borrar</button>
+          </div>
+          <div id="historyList" class="historylist">
+            <div class="empty">Todavía no hay análisis guardados.</div>
+          </div>
+        </div>
+      </section>
+      <aside>
+        <div class="card">
+          <h2>¿Cómo funciona?</h2>
+          <p class="sub">Tres pasos sencillos para revisar un mensaje.</p>
+          <div class="sidebox">
+            <h3>1. Copia el mensaje</h3>
+            <p>Pega el remitente, asunto y contenido, si los tienes.</p>
+          </div>
+          <div class="sidebox">
+            <h3>2. Revisa el resultado</h3>
+            <p>Verás un porcentaje y las señales que encontró el sistema.</p>
+          </div>
+          <div class="sidebox">
+            <h3>3. Actúa con cuidado</h3>
+            <p>Si hay señales de riesgo, no pulses enlaces ni descargues archivos.</p>
+          </div>
+        </div>
+        <div class="sidebox">
+          <h3>Importante</h3>
+          <p>Ningún detector es perfecto. Si tienes dudas, contacta a la empresa usando su sitio o teléfono oficial, no
+            los datos incluidos en el correo.</p>
+        </div>
+        <div class="sidebox">
+          <h3>Privacidad en esta versión</h3>
+          <p>Sin configurar una cuenta de Supabase, el historial queda solamente en este navegador y dispositivo. No es
+            una cuenta privada sincronizada.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="wrap">AlertaMail Pro · Proyecto educativo de prevención del phishing</footer>
+
+  <div class="modalback" id="authModal">
+    <div class="modal">
+      <div class="modalhead">
+        <h2>Tu cuenta</h2><button class="x" id="authClose" aria-label="Cerrar">×</button>
+      </div>
+      <div id="authMessage" class="notice info">Para activar el acceso real, primero configura las claves de tu proyecto
+        Supabase en <b>config.js</b> y sigue la guía incluida.</div>
+      <div id="signedIn" style="display:none">
+        <p class="userline" id="userEmail"></p><button class="btn secondary" id="signOut">Cerrar sesión</button>
+      </div>
+      <div id="authForms">
+        <div class="tabs"><button class="tab active" data-tab="emailPane">Correo</button><button class="tab"
+            data-tab="phonePane">Teléfono</button><button class="tab" data-tab="googlePane">Google</button></div>
+        <div class="authpane active" id="emailPane"><label for="emailInput">Tu correo electrónico</label><input
+            id="emailInput" type="email" placeholder="tu@correo.com"><button class="btn" id="emailSend">Enviar enlace de
+            acceso</button></div>
+        <div class="authpane" id="phonePane"><label for="phoneInput">Teléfono con código de país</label><input
+            id="phoneInput" type="tel" placeholder="+521234567890"><button class="btn" id="phoneSend">Enviar código
+            SMS</button><label for="otpInput">Código recibido</label><input id="otpInput" inputmode="numeric"
+            placeholder="Código de verificación"><button class="btn secondary" id="phoneVerify">Verificar
+            código</button></div>
+        <div class="authpane" id="googlePane">
+          <p class="sub">Continúa con tu cuenta de Google.</p><button class="btn" id="googleLogin">Continuar con
+            Google</button>
+        </div>
+      </div>
+    </div>
+  </div>
+<!-- <script src="config.js"></script> -->
+  <script>
+    const $ = id => document.getElementById(id);
+    let supabaseClient = null, currentUser = null;
+    const cfg = window.ALERTAMAIL_CONFIG || {};
+    const configured = !!(cfg.supabaseUrl && cfg.supabaseAnonKey && !cfg.supabaseUrl.includes("TU_PROYECTO"));
+    if (configured && window.supabase) { supabaseClient = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey); $("modeStatus").textContent = "Conexión Supabase configurada"; }
+    const localKey = "alertamail_history_v1";
+    function getHistory() { try { return JSON.parse(localStorage.getItem(localKey) || "[]") } catch { return [] } }
+    function setHistory(items) { localStorage.setItem(localKey, JSON.stringify(items)) }
+    function renderHistory() { const list = $("historyList"), items = getHistory(); if (!items.length) { list.innerHTML = '<div class="empty">Todavía no hay análisis guardados.</div>'; return } list.innerHTML = items.slice(0, 12).map(x => `<div class="historyitem"><div><strong>${x.score}% · ${x.level}</strong><br><small>${new Date(x.date).toLocaleString("es-MX")}</small></div><span class="pill ${x.level === "Alto" ? "high" : x.level === "Medio" ? "med" : "low"}">${x.signals.length} señales</span></div>`).join("") }
+    function analyzeText(sender, subject, body) {
+      const text = (sender + " " + subject + " " + body).toLowerCase(), hits = [];
+      const textoNormalizado = text.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      const add = (name, detail, points) => hits.push({ name, detail, points });
+     const esMensajeEducativo = /si recibes un correo|si te llega un mensaje|ejemplo de phishing|consejo de seguridad/i.test(body);
+if (!esMensajeEducativo && /(?:tu cuenta|cuenta bancaria|cuenta bancarea).{0,50}(?:sera|quedara|esta|será|quedará)?\s*(?:bloqueada|blokeada|suspendida|suspencion)|bloquearemos tu cuenta|suspenderemos tu cuenta|perderas el acceso|perderás el acceso/i.test(textoNormalizado)) {
+  add(
+    "Amenaza de bloqueo o suspensión",
+    "El mensaje advierte que tu cuenta será bloqueada o suspendida si no actúas.",
+    20
+  );
+} 
+      const hayUrgencia = /urgente|inmediatamente|última oportunidad|último aviso|en las próximas 24 horas|acción requerida/i.test(text);
+const hayAmenaza = /tu cuenta será (?:bloqueada|suspendida)|bloquearemos tu cuenta|suspenderemos tu cuenta|perderás el acceso|perderas el acceso/i.test(text);
+const frases = body.split(/[.!?\n]+/).map(f => f.trim()).filter(Boolean);
+const urgenciaSospechosa = frases.some(frase =>
+  /urgente|inmediatamente|última oportunidad|último aviso|en las próximas 24 horas|acción requerida/i.test(frase)
+  && !/si recibes|si te llega|si encuentras|por ejemplo|no respondas|no hagas clic/i.test(frase)
+);
+if (hayUrgencia && urgenciaSospechosa && !esMensajeEducativo) {
+    add(
+    "Presión o urgencia",
+    "El mensaje intenta que actúes rápidamente.",
+    hayAmenaza ? 18 : 8
+  );
+}
+      
+
+const mencionaDatosSensibles = /contrasena|password|codigo de verificacion|codigo sms|numero de tarjeta|cvv|nip|datos bancarios/i.test(textoNormalizado);
+
+const advertenciaPreventiva = /(?:no|nunca|jamás|evita)\s+(?:debes\s+|deberías\s+)?(?:compartir|compartas|proporcionar|proporciones|enviar|envíes|revelar|reveles)\s+(?:tu|tus|la|las|el|los)?\s*(?:contraseña|contraseñas|password|código|códigos|datos bancarios)/i.test(text);
+
+const solicitudDirecta = /(?:envía|envíanos|enviar|proporciona|proporciónanos|comparte|compártenos|introduce|ingresa|escribe|facilita|debes enviarnos)\s+(?:tu|tus|la|las|el|los|nos)?\s*(?:contraseña|contraseñas|password|código|códigos|datos bancarios|número de tarjeta)/i.test(text);
+
+if ((solicitudDirecta || mencionaDatosSensibles) && !advertenciaPreventiva && !esMensajeEducativo) {  
+  add(
+    "Solicitud de información sensible",
+    "El mensaje podría estar solicitando contraseñas, códigos o datos personales. No compartas esta información.",
+    solicitudDirecta ? 45 : 25
+  );
+}
+
+
+      if (/https?:\/\//i.test(text)) {
+  add("Contiene un enlace para revisar", "El correo incluye un enlace. Revisa su dirección y contexto antes de abrirlo.", 0);
+}
+    if (!esMensajeEducativo && !advertenciaPreventiva && /https?:\/\//i.test(body) && /(?:confirma|confirmar|verifica|verificar|ingresa|introduce|proporciona|envía|comparte)[^.!?\n]{0,100}(?:contraseña|password|código de verificación|datos personales|datos bancarios)/i.test(body)) {
+  add("Posible robo de credenciales mediante enlace", "El mensaje combina una solicitud de información sensible con un enlace. Verifica su legitimidad por un canal oficial.", 30);
+}  
+if (/\b(?:bit\.ly|tinyurl\.com|t\.co|cutt\.ly|goo\.gl|is\.gd|ow\.ly|buff\.ly|rebrand\.ly|shorturl\.at)(?:\/|[?#]|\s|$)/i.test(text)) {
+  add(
+    "Enlace acortado",
+    "El mensaje contiene un enlace acortado que podría ocultar su destino real. Verifica el enlace antes de abrirlo.",
+    20
+  );
+}
+const enlaces = text.match(/https?:\/\/[^\s<>"']+/gi) || [];
+
+      if (/https?:\/\/[^\s/?#]*(?:paypa1\.com|g00gle\.com|micros0ft\.com|arnazon\.com)(?=[:/?#\s]|$)/i.test(text)) {
+  add("Posible dominio engañoso", "El enlace utiliza un dominio parecido al de una marca conocida. Comprueba la dirección antes de abrirlo.", 30);
+}
+
+if (enlaces.some(enlace => {
+  try {
+    const url = new URL(enlace);
+    const dominio = url.hostname.toLowerCase();
+    return dominio.includes("paypal") &&
+      dominio !== "paypal.com" &&
+      !dominio.endsWith(".paypal.com");
+  } catch {
+    return false;
+  }
+})) {
+  add(
+    "Posible suplantación de PayPal",
+    "El enlace menciona PayPal, pero no pertenece a su dominio oficial.",
+    45
+  );
+}
+
+
+
+for (const enlace of enlaces) {
+  try {
+    const url = new URL(enlace);
+    const dominio = url.hostname.toLowerCase();
+    
+if (url.username || url.password) {
+  add(
+    "Enlace con símbolo @ sospechoso",
+    "El enlace contiene información antes del símbolo @. El dominio real es " + dominio + ".",
+    30
+  );
+}
+  
+
+    
+const marcas = ["paypal.com", "google.com", "microsoft.com", "amazon.com", "netflix.com", "apple.com", "mercadolibre.com.mx", "bbva.mx"];
+
+
+const dominioSospechoso = dominio
+  .replace(/0/g, "o")
+  .replace(/1/g, "l")
+  .replace(/3/g, "e")
+  .replace(/5/g, "s");
+
+
+
+  
+if (dominio !== dominioSospechoso &&
+    marcas.some(marca => {
+      const nombreMarca = marca.split(".")[0];
+      return dominioSospechoso.split(".").some((parte, i) =>
+        parte === nombreMarca &&
+        dominio.split(".")[i] !== nombreMarca
+      );
+    })) {
+  add(
+    "Posible imitación de marca con números",
+    "El dominio utiliza números que podrían confundirse con letras de una marca conocida.",
+    45
+  );
+}
+  
+  for (const marca of marcas) {
+  const nombreMarca = marca.split(".")[0];
+
+  if (
+    (dominio.split(/[.-]/).includes(nombreMarca) ||
+ dominio.split(/[.-]/).some(parte =>
+   parte.startsWith(nombreMarca) &&
+   /^(soporte|support|seguridad|security|login|verify|verificacion|cuenta|account|ayuda)$/.test(parte.slice(nombreMarca.length))
+ )) &&
+    dominio !== marca &&
+    !dominio.endsWith("." + marca)
+  ) {
+    add(
+      "Posible suplantación de una marca",
+      "El dominio utiliza el nombre de " + nombreMarca + " pero no coincide con el dominio oficial registrado en el detector.",
+      40
+    );
+    break;
+  }
+}
+  } catch (error) {
+    // Ignorar enlaces que no se puedan interpretar.
+  }
+}
+      
+if (/premio|ganaste|has ganado|recompensa|regalo|dinero gratis|reembolso/.test(text)) add("Promesa de premio o dinero", "Las recompensas inesperadas pueden usarse como señuelo.", 15);
+      if (/verifica tu cuenta|confirma tu identidad|restablece tu contraseña|inicia sesión para/.test(text)) add("Petición de verificar la cuenta", "Podría dirigir a una página falsa para robar credenciales.", 18);
+      if (/\.zip\b|\.exe\b|\.scr\b|\.js\b|\.bat\b|\.iso\b/.test(text)) add("Archivo potencialmente peligroso", "Se menciona un tipo de archivo que puede ejecutar código o esconder amenazas.", 25);
+      if (/factura pendiente|pago rechazado|transferencia|actividad inusual|acceso no autorizado/.test(text)) add("Aviso financiero o de seguridad", "Los avisos de pagos o accesos deben comprobarse desde el sitio oficial.", 12);
+      const domain = (sender.split("@")[1] || "").trim().replace(/[>\s,;]/g, "");
+      if (sender.includes("@") && (/gmail\.com|outlook\.com|yahoo\.com|hotmail\.com/.test(domain)) && /banco|paypal|amazon|microsoft|apple|google|netflix/.test(text)) add("Remitente genérico para una marca", "El correo parece hablar en nombre de una marca, pero usa un dominio de correo genérico.", 20);
+      if (/dear customer|estimado cliente|querido usuario|cliente valioso/.test(text)) add("Saludo demasiado genérico", "El mensaje no identifica claramente al destinatario.", 7);
+      if (!hits.length) hits.push({ name: "No se encontraron señales comunes", detail: "Esto no demuestra que el mensaje sea seguro. Revisa el remitente y los enlaces por separado.", points: 0 });
+      let score = Math.min(99, hits.reduce((s, h) => s + h.points, 0)); if (hits.length === 1 && hits[0].points === 0) score = 5;
+      const level = score >= 40 ? "Alto" : score >= 20 ? "Medio" : "Bajo";
+      return { score, level, signals: hits.map(h => ({ name: h.name, detail: h.detail })) };
+    }
+    function saveResult(r) { const items = getHistory(); items.unshift({ score: r.score, level: r.level, signals: r.signals, date: new Date().toISOString() }); setHistory(items.slice(0, 30)); renderHistory() }
+    window.analizarCorreo = function () {
+      const sender = $("sender").value.trim(), subject = $("subject").value.trim(), body = $("body").value.trim();
+      if (!body) { $("body").focus(); alert("Primero pega el contenido del correo que deseas analizar."); return }
+      const r = analyzeText(sender, subject, body); $("result").classList.add("show"); $("score").textContent = r.score + "%"; $("riskLabel").textContent = "Riesgo " + r.level.toLowerCase();
+      const pill = $("riskPill"); pill.textContent = r.level.toUpperCase(); pill.className = "pill " + (r.level === "Alto" ? "high" : r.level === "Medio" ? "med" : "low");
+      $("meterFill").style.width = r.score + "%"; $("meterFill").style.background = r.level === "Alto" ? "#c43e4d" : r.level === "Medio" ? "#d69b36" : "#17845b";
+      $("signals").innerHTML = r.signals.map(s => `<div class="signal"><strong>${s.name}</strong><small>${s.detail}</small></div>`).join("");
+      $("advice").textContent = r.level === "Alto" ? "No abras enlaces ni archivos. No respondas ni compartas datos. Verifica el mensaje mediante un canal oficial." : r.level === "Medio" ? "Ten precaución. Comprueba el dominio del remitente y visita el sitio oficial escribiendo tú mismo su dirección." : "No se detectaron muchas señales, pero eso no garantiza que sea seguro. Mantén precaución.";
+      saveResult(r); $("result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+    $("clear").onclick = () => { $("sender").value = ""; $("subject").value = ""; $("body").value = ""; $("result").classList.remove("show") };
+    $("clearHistory").onclick = () => { if (confirm("¿Borrar el historial guardado en este navegador?")) { setHistory([]); renderHistory() } };
+    $("authOpen").onclick = () => { $("authModal").classList.add("open"); refreshAuth() };
+    $("authClose").onclick = () => $("authModal").classList.remove("open");
+    $("authModal").addEventListener("click", e => { if (e.target === $("authModal")) $("authModal").classList.remove("open") });
+    document.querySelectorAll(".tab").forEach(t => t.onclick = () => { document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === t)); document.querySelectorAll(".authpane").forEach(x => x.classList.toggle("active", x.id === t.dataset.tab)) });
+    function refreshAuth() { if (currentUser) { $("authForms").style.display = "none"; $("signedIn").style.display = "block"; $("userEmail").textContent = "Sesión iniciada: " + (currentUser.email || currentUser.phone || "usuario") } else { $("authForms").style.display = "block"; $("signedIn").style.display = "none" } }
+    async function requireConfig() { if (!supabaseClient) { $("authMessage").className = "notice warn"; $("authMessage").textContent = "El inicio de sesión real todavía no está conectado. Configura config.js y sigue la guía PASOS-PARA-ACTIVAR.md. El análisis local sí funciona."; return false } return true }
+    $("emailSend").onclick = async () => { if (!await requireConfig()) return; const email = $("emailInput").value.trim(); if (!email) return alert("Escribe tu correo."); const { error } = await supabaseClient.auth.signInWithOtp({ email }); alert(error ? error.message : "Te enviamos un enlace de acceso a tu correo.") };
+    $("phoneSend").onclick = async () => { if (!await requireConfig()) return; const phone = $("phoneInput").value.trim(); if (!phone) return alert("Escribe tu teléfono con código de país."); const { error } = await supabaseClient.auth.signInWithOtp({ phone }); alert(error ? error.message : "Te enviamos un código SMS.") };
+    $("phoneVerify").onclick = async () => { if (!await requireConfig()) return; const { data, error } = await supabaseClient.auth.verifyOtp({ phone: $("phoneInput").value.trim(), token: $("otpInput").value.trim(), type: "sms" }); if (error) alert(error.message); else { currentUser = data.user; refreshAuth(); alert("Sesión iniciada.") } };
+    $("googleLogin").onclick = async () => { if (!await requireConfig()) return; const { error } = await supabaseClient.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.href.split("#")[0] } }); if (error) alert(error.message) };
+    $("signOut").onclick = async () => { if (supabaseClient) await supabaseClient.auth.signOut(); currentUser = null; refreshAuth() };
+    if (supabaseClient) { supabaseClient.auth.getSession().then(({ data }) => { currentUser = data.session?.user || null; refreshAuth() }); supabaseClient.auth.onAuthStateChange((_event, session) => { currentUser = session?.user || null; refreshAuth() }) }
+    renderHistory();
+  </script>
+</body>
+
+</html>
